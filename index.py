@@ -35,5 +35,45 @@ Label(
     fg="blue"
 ).pack(pady=20)
 
+def solicitar_senha():
+    global contador
+
+    senha = f"A{contador:03}"
+    fila.append(senha)
+
+    lista_admin.insert(END, senha)
+
+    messagebox.showinfo("Senha gerada", f"Sua senha é {senha}")
+
+    contador += 1
+
+def chamar_senha():
+    if len(fila) == 0:
+        messagebox.showwarning("Aviso", "Fila vazia!")
+    else:
+        senha = fila.pop(0)
+        lista_admin.delete(0)
+        senha_atual.set(senha)
+
+Label(cliente, text="Retirar senha", font=("Arial", 16)).pack(pady=20)
+
+Button(
+    cliente,
+    text="Gerar Senha",
+    width=20,
+    command=solicitar_senha
+).pack(pady=10)
+
+Button(
+    admin,
+    text="Chamar Próxima",
+    width=20,
+    command=chamar_senha
+).pack(pady=10)
+
+
+
+
+
 
 cliente.mainloop()
